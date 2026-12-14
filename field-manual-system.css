@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap');
 :root {
   --paper: #f5f4ee;
   --paper-deep: #ebe9df;
@@ -2356,3 +2357,90 @@ html.bd-field-episode body.is-embedded header.hero {
     width: 100% !important;
   }
 }
+
+
+/* ==========================================================================
+   Brand Docks "Calm" layer (Dec 2026): light, navy, soft cards, Geist.
+   Same look as os.branddocks.com. Keep this block last.
+   ========================================================================== */
+:root, html.bd-field-episode {
+  --paper: #f8f9fb; --paper-deep: #eef1f6; --paper-bright: #ffffff; --page: #ffffff;
+  --ink: #0e1b3d; --ink-soft: #2a3557; --muted: #5e6782;
+  --line: #e6e9f0; --line-strong: #d5dae5; --rule: #e6e9f0;
+  --display: "Geist", "Noto Sans Gujarati", system-ui, sans-serif;
+  --gujarati: "Noto Sans Gujarati", "Geist", sans-serif;
+  --mono: "Geist", "Noto Sans Gujarati", system-ui, sans-serif;
+  --title: "Geist", "Noto Sans Gujarati", sans-serif;
+  --body: "Geist", "Noto Sans Gujarati", sans-serif;
+  --calm-shadow: 0 1px 2px rgba(14,27,61,.04), 0 18px 40px -26px rgba(14,27,61,.28);
+}
+body { background: var(--paper) !important; color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { letter-spacing: -0.03em; }
+
+/* soft cards instead of hard borders and offset shadows */
+.atlas-hero-board, .console-frame, .lesson-search, .lesson-grid, .reader-head nav, .builder-chain,
+html.bd-field-episode .callout, html.bd-field-episode .concept-card, html.bd-field-episode .token-demo,
+html.bd-field-episode .production-flow, html.bd-field-episode [class*="production-flow"]:not(.production-flow-step):not(.production-flow-head):not(.production-flow-steps),
+html.bd-field-episode .ascii-diagram-box, html.bd-field-episode .code-block, html.bd-field-episode .table-wrap,
+html.bd-field-episode .tf-center, html.bd-field-episode .episode-dock, html.bd-field-episode .ep-nav {
+  border: 1px solid var(--line) !important; border-radius: 22px !important; box-shadow: var(--calm-shadow) !important; overflow: hidden;
+}
+.atlas-hero-board { box-shadow: 0 40px 80px -40px rgba(18,64,147,.45) !important; border: 0 !important; }
+.lesson-grid { background: var(--line) !important; }
+.module-rail { border-right: 1px solid var(--line) !important; background: var(--blue) !important; }
+.route-module:nth-child(4n):hover, .route-module:nth-child(4n).is-active { background: var(--blue) !important; }
+html.bd-field-episode .section-rule { height: 1px !important; background: var(--line) !important; }
+html.bd-field-episode .production-flow-head { border-bottom: 1px solid var(--line) !important; }
+html.bd-field-episode .production-flow-input, html.bd-field-episode .production-flow-output,
+html.bd-field-episode .production-flow-steps, html.bd-field-episode .production-flow-step > span { border: 1px solid var(--line) !important; border-radius: 14px !important; }
+html.bd-field-episode .tf { border-radius: 14px !important; }
+html.bd-field-episode .callout, html.bd-field-episode .concept-card, html.bd-field-episode .token-demo { background: #fff !important; }
+html.bd-field-episode .code-header { background: #16244d !important; }
+
+/* buttons become pills */
+.atlas-start, .action-primary, .continue-learning, .lesson-open, .lesson-done, html.bd-field-episode .nav-cta {
+  border-radius: 999px !important;
+}
+.atlas-start { min-height: 44px; align-self: center; margin: 0 1rem; }
+.lesson-open, .lesson-done { border: 1px solid var(--line-strong) !important; }
+.continue-learning { background: var(--blue) !important; }
+.action-primary:hover { background: #0d3178 !important; }
+
+/* content eases in as it scrolls into view (CSS-only lazy reveal) */
+@supports (animation-timeline: view()) {
+  .lesson-card, .concept-card, .callout, .route-module, .field-principle, .section-heading {
+    animation: calm-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+  }
+  @keyframes calm-reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+}
+img { content-visibility: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-card, .concept-card, .callout, .route-module, .field-principle, .section-heading { animation: none !important; }
+}
+
+/* Calm layer, part 2: hairlines instead of black rules, navy instead of red blocks */
+.route-switchboard { border: 1px solid var(--line) !important; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: var(--calm-shadow); }
+.route-module { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; background: #fff; }
+.route-module:nth-child(4n + 2):hover, .route-module:nth-child(4n + 2).is-active,
+.route-module:nth-child(4n + 3):hover, .route-module:nth-child(4n + 3).is-active { background: var(--blue) !important; }
+.mission-intro, .reader-head, .module-rail { border-bottom: 1px solid var(--line) !important; }
+.reader-head button, .reader-head a, .lesson-search kbd { border-color: var(--line) !important; }
+.atlas-nav, .atlas-hero, .atlas-intro, .atlas-stamp, .route-map { border-color: var(--line) !important; }
+.atlas-hero { background: var(--paper) !important; }
+.atlas-hero::before, .atlas-hero::after { background: none !important; }
+.field-principle { background: #eef4ff !important; color: var(--ink) !important; border-radius: 22px; margin-inline: max(16px, 2vw); }
+.field-principle * { color: var(--ink) !important; }
+.action-primary { background: var(--blue) !important; }
+.atlas-start:hover, .continue-learning:hover, #reader-close:hover { background: #0d3178 !important; }
+html.bd-field-episode body::before { background: var(--blue) !important; }
+html.bd-field-episode nav.top, html.bd-field-episode header.hero { border-bottom: 1px solid var(--line) !important; }
+html.bd-field-episode .hero-tokens { border-left: 1px solid var(--line) !important; border-top: 0 !important; background: linear-gradient(180deg, #eef4ff, #f8f9fb) !important; }
+html.bd-field-episode .tf { background: #fff !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
+html.bd-field-episode .tf-center { background: var(--blue) !important; color: #fff !important; }
+html.bd-field-episode .meta-item, html.bd-field-episode .tag, html.bd-field-episode th, html.bd-field-episode td,
+html.bd-field-episode .production-flow-note, html.bd-field-episode .episode-dock a, html.bd-field-episode .episode-dock button { border-color: var(--line) !important; }
+html.bd-field-episode .meta-item, html.bd-field-episode .tag { border-radius: 999px !important; }
+html.bd-field-episode .production-flow-step > span { background: var(--blue) !important; }
+html.bd-field-episode .toc { border-radius: 18px !important; }
+.atlas-hero-copy { background: transparent !important; }
+html.bd-field-episode .tf-center, html.bd-field-episode .tf-center * { color: #fff !important; }
